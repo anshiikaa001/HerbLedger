@@ -1,15 +1,10 @@
 <div align="center">
-
-![HerbLedger banner](docs/images/herbledger-banner.png)
-
+    
 # HerbLedger
 
 ### A Hyperledger-Based Blockchain Framework for Ayurvedic Herb Quality, Traceability and Consumer Transparency
 
 **Transparent • Traceable • Trusted Ayurvedic Supply Chains**
-
-[Repository](https://github.com/anshiikaa001/HerbLedger) · [Report an issue](https://github.com/anshiikaa001/HerbLedger/issues)
-
 </div>
 
 ---
@@ -30,80 +25,9 @@ The project addresses common challenges such as counterfeit or adulterated produ
 - **Role-based access:** Separate stakeholder access and operations.
 - **Supply-chain visibility:** Provide a consolidated view of relevant product and stakeholder information.
 
-> The exact capabilities available in a running deployment depend on the configured services, ledger network, and environment variables.
-
-## Supply-chain workflow
-
-```mermaid
-flowchart LR
-    A[Farmer\nHarvest & origin details] --> B[Processor\nProcessing & batch details]
-    B --> C[Testing laboratory\nQuality assessment]
-    C --> D[Regulator\nReview & compliance]
-    D --> E[Product batch\nQR code]
-    E --> F[Consumer\nScan & verify]
-    A -. supporting metadata .-> G[(Off-chain database)]
-    B -. supporting metadata .-> G
-    C -. reports / metadata .-> G
-    A --> H[(Hyperledger Fabric ledger)]
-    B --> H
-    C --> H
-    D --> H
-    H --> F
-```
-
-## Architecture
-
-![HerbLedger system architecture](docs/images/herbledger-architecture.svg)
 
 HerbLedger is organized as a set of web portals, a backend API, a blockchain network, and supporting storage. The project repository includes separate `backend`, `frontend`, `blockchain`, `mobile`, `shared`, `scripts`, `tests`, and `docs` areas.
 
-```mermaid
-flowchart TB
-    subgraph Portals["Stakeholder interfaces"]
-      FARM[Farmer portal]
-      PROC[Processor portal]
-      LAB[Lab portal]
-      REG[Regulator portal]
-      CONS[Consumer portal]
-      DASH[Stakeholder / management views]
-    end
-
-    API[Backend API]
-    AUTH[Authentication & role handling]
-    QR[QR generation / scanning]
-    VALID[Validation & workflow services]
-    FAB[Hyperledger Fabric network\nSmart contracts / ledger]
-    DB[(MongoDB / off-chain data)]
-    IPFS[Optional document storage\nif configured]
-
-    FARM --> API
-    PROC --> API
-    LAB --> API
-    REG --> API
-    CONS --> API
-    DASH --> API
-    API --> AUTH
-    API --> QR
-    API --> VALID
-    VALID --> FAB
-    API --> DB
-    API -. documents, if enabled .-> IPFS
-    FAB --> CONS
-```
-
-## Technology stack
-
-| Area | Technologies |
-|---|---|
-| Blockchain | Hyperledger Fabric (project design targets Fabric v2.4+) |
-| Backend | Node.js, Express.js |
-| Frontend | React / Next.js, TypeScript |
-| Database | MongoDB |
-| Containers & local services | Docker, Docker Compose |
-| Authentication | JWT and Hyperledger Fabric CA (as configured) |
-| QR functionality | `qrcode` npm package |
-| API testing | Postman |
-| Supporting libraries | Fabric SDK for Node.js, Axios, Multer |
 
 ## Repository structure
 
@@ -207,53 +131,10 @@ npm run docker:down
 
 For environment-specific instructions, consult the deployment and startup guides already present in the repository.
 
-## Demo and testing
-
-The root scripts include:
-
-```bash
-npm run demo:setup
-npm run demo:test
-npm test
-npm run health:check
-```
-
-The frontend test script currently reports that frontend tests are not implemented. Check the individual backend and portal documentation for the current test coverage and prerequisites.
-
-## Screenshots
-
-Add current screenshots from the running application to `docs/images/` and embed them here. Suggested screenshots:
-
-| Screenshot | Suggested filename |
-|---|---|
-| Main landing page | `docs/images/homepage.png` |
-| Farmer portal | `docs/images/farmer-portal.png` |
-| Processor portal | `docs/images/processor-portal.png` |
-| Laboratory portal | `docs/images/lab-portal.png` |
-| Regulator portal | `docs/images/regulator-portal.png` |
-| Consumer QR verification | `docs/images/consumer-verification.png` |
-
-Example Markdown to add once the screenshots exist:
-
-```md
-![Farmer portal](docs/images/farmer-portal.png)
-![Consumer verification](docs/images/consumer-verification.png)
-```
-
-## Project objectives
-
-- Improve transparency and traceability across the Ayurvedic herb supply chain.
-- Help stakeholders maintain consistent product and batch records.
-- Make quality information easier to associate with product batches.
-- Support consumer verification through QR-based access.
-- Explore quality-informed and fairer herb valuation.
-- Provide a framework that can be extended to additional herbs and supply chains.
-
 ## Future enhancements
 
 - Expand integration with verified laboratory and regulatory workflows.
 - Improve analytics for quality trends and supply-chain performance.
-- Extend multilingual support and mobile workflows.
 - Add more deployment automation, monitoring, and end-to-end tests.
 - Evaluate additional document-verification and storage integrations.
 
@@ -265,10 +146,6 @@ Example Markdown to add once the screenshots exist:
 
 Project guide: **Prof. Imran Ali Khan**
 
-## Contributing
-
-Contributions, bug reports, and suggestions are welcome. Please open an issue describing the proposed change before submitting a pull request.
-
 ## License
 
 The root `package.json` declares the project as **MIT**. Make sure the repository contains a matching `LICENSE` file before relying on that license statement.
@@ -276,7 +153,5 @@ The root `package.json` declares the project as **MIT**. Make sure the repositor
 ---
 
 <div align="center">
-
-**HerbLedger — Bringing trust and traceability to Ayurvedic supply chains.**
 
 </div>
