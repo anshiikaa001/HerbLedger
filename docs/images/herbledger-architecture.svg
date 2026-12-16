@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f8ed"/><stop offset="1" stop-color="#e4efdc"/></linearGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#28734b"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#55745c"/></marker>
+  <style>
+    .h{font: bold 30px Arial; fill:#153b27}.sub{font: 18px Arial; fill:#46634d}
+    .box{fill:#fff;stroke:#6d9475;stroke-width:2;rx:18}
+    .head{font:bold 20px Arial;fill:#17452b}.body{font:15px Arial;fill:#45614b}
+    .line{stroke:#55745c;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1400" height="820" fill="url(#bg)"/>
+<text x="700" y="58" text-anchor="middle" class="h">HerbLedger — System Architecture</text>
+<text x="700" y="88" text-anchor="middle" class="sub">Stakeholder portals connected to backend services, ledger and off-chain storage</text>
+
+<rect x="55" y="135" width="1290" height="190" rx="24" fill="#eaf2e5" stroke="#aac4a9" stroke-width="2"/>
+<text x="85" y="170" class="head">Stakeholder interfaces</text>
+<g>
+ <rect class="box" x="90" y="200" width="190" height="82"/><text x="185" y="235" text-anchor="middle" class="head">Farmer</text><text x="185" y="260" text-anchor="middle" class="body">Portal / mobile</text>
+ <rect class="box" x="330" y="200" width="190" height="82"/><text x="425" y="235" text-anchor="middle" class="head">Processor</text><text x="425" y="260" text-anchor="middle" class="body">Portal</text>
+ <rect class="box" x="570" y="200" width="190" height="82"/><text x="665" y="235" text-anchor="middle" class="head">Laboratory</text><text x="665" y="260" text-anchor="middle" class="body">Quality reports</text>
+ <rect class="box" x="810" y="200" width="190" height="82"/><text x="905" y="235" text-anchor="middle" class="head">Regulator</text><text x="905" y="260" text-anchor="middle" class="body">Review / compliance</text>
+ <rect class="box" x="1050" y="200" width="220" height="82"/><text x="1160" y="235" text-anchor="middle" class="head">Consumer</text><text x="1160" y="260" text-anchor="middle" class="body">QR verification</text>
+</g>
+<path class="line" d="M185 325 V385 H700 V420"/>
+<path class="line" d="M425 325 V385"/>
+<path class="line" d="M665 325 V385"/>
+<path class="line" d="M905 325 V385"/>
+<path class="line" d="M1160 325 V385 H700"/>
+<rect x="475" y="420" width="450" height="115" rx="22" fill="url(#green)"/>
+<text x="700" y="462" text-anchor="middle" font="bold 25px Arial" fill="#fff">Backend API</text>
+<text x="700" y="495" text-anchor="middle" font="17px Arial" fill="#e4f4e6">Authentication • Roles • Validation • QR services</text>
+<path class="line" d="M590 535 V595 H330 V635"/>
+<path class="line" d="M700 535 V635"/>
+<path class="line" d="M810 535 V595 H1070 V635"/>
+<rect x="105" y="635" width="450" height="125" rx="20" fill="#fff" stroke="#7ea486" stroke-width="2"/>
+<text x="330" y="678" text-anchor="middle" class="head">Hyperledger Fabric</text>
+<text x="330" y="710" text-anchor="middle" class="body">Product / batch records • Provenance</text>
+<text x="330" y="735" text-anchor="middle" class="body">Ownership events • Integrity checks</text>
+<rect x="585" y="635" width="230" height="125" rx="20" fill="#fff" stroke="#7ea486" stroke-width="2"/>
+<text x="700" y="678" text-anchor="middle" class="head">QR layer</text>
+<text x="700" y="710" text-anchor="middle" class="body">Generate &amp; scan</text>
+<text x="700" y="735" text-anchor="middle" class="body">Batch lookup</text>
+<rect x="845" y="635" width="450" height="125" rx="20" fill="#fff" stroke="#7ea486" stroke-width="2"/>
+<text x="1070" y="678" text-anchor="middle" class="head">Off-chain storage</text>
+<text x="1070" y="710" text-anchor="middle" class="body">MongoDB • Supporting metadata</text>
+<text x="1070" y="735" text-anchor="middle" class="body">User / product details • Documents</text>
+</svg>
